@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="login-wrapper">
+    <div class="login-box">
+        <h2>🔐 Secure Client Portal</h2>
+
+        <form method="POST">
+            <input name="email" placeholder="Email">
+            <input type="password" name="password" placeholder="Password">
+            <button class="btn" type="submit">Login</button>
+        </form>
+
+        <p style="margin-top:15px;">
+            <a href="/register" style="color:white;">Create Account</a>
+        </p>
+    </div>
+</div>

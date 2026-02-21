@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>{{ doc.filename }}</h2>
+<p>Status: {{ doc.status }}</p>
+<a href="/uploads/{{doc.filename}}" target="_blank">Download</a>
+</div>
+
+<div class="card">
+<h3>Comments</h3>
+{% for comment in comments %}
+<p><b>{{ comment.user_email }}</b>: {{ comment.text }}</p>
+{% endfor %}
+
+<form method="POST">
+<textarea name="comment" rows="3" style="width:100%;"></textarea><br>
+<button type="submit">Add Comment</button>
+</form>
+</div>
+
+{% endblock %}

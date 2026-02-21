@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="stats">
+    <div class="stat-card">
+        📁 {{ total }} <br> Total Documents
+    </div>
+    <div class="stat-card">
+        ✅ {{ approved }} <br> Approved
+    </div>
+    <div class="stat-card">
+        ⏳ {{ pending }} <br> Pending
+    </div>
+</div>
+
+{% if current_user.role == "admin" %}
+<div class="card">
+    <h3>Upload New Document</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button class="btn" type="submit">Upload</button>
+    </form>
+</div>
+{% endif %}
+
+{% for doc in documents %}
+<div class="card">
+    <h3>{{ doc.filename }}</h3>
+    <p>Version: v{{ doc.version }}</p>
+
+    {% if doc.status == "Approved" %}
+        <span class="badge badge-approved">Approved</span>
+    {% elif doc.status == "Changes Requested" %}
+        <span class="badge badge-changes">Changes Requested</span>
+    {% else %}
+        <span class="badge badge-submitted">Submitted</span>
+    {% endif %}
+
+    <br><br>
+
+    <a class="btn" href="/document/{{doc.id}}">Open</a>
+
+    {% if current_user.role == "client" %}
+        <a class="btn" href="/approve/{{doc.id}}">Approve</a>
+        <a class="btn" style="background:#ef4444;" href="/reject/{{doc.id}}">Request Changes</a>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}

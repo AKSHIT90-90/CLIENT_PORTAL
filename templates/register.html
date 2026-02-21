@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="card" style="width:400px;margin:100px auto;">
+<h2>Register</h2>
+<form method="POST">
+<input name="email" placeholder="Email"><br>
+<input type="password" name="password" placeholder="Password"><br>
+<select name="role">
+<option value="admin">Admin</option>
+<option value="client">Client</option>
+</select><br>
+<button type="submit">Register</button>
+</form>
+</div>

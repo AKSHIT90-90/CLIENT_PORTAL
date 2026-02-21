@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="sidebar">
+    <h2>🚀 Secure Portal</h2>
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="/logs">📜 Audit Logs</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>Welcome, {{ current_user.email }}</h1>
+    </div>
+
+    {% block content %}{% endblock %}
+</div>
